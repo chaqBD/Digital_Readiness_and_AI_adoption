@@ -1,0 +1,107 @@
+DIGITAL READINESS AND AI ADOPTION IN THE EU
+Reproduction files for Sections 3 and 4 | 18 December 2026
+Internal author copy. The project URL identifies the authors.
+
+HOW TO RUN
+
+Extract this folder. In its directory, run the following commands with Python 3.
+
+python "Check SME analysis.py"
+python "Plot country estimates.py"
+
+The first script uses pandas, NumPy and SciPy. The second also uses Matplotlib.
+The tested versions were Python 3.12.16, pandas 2.2.3, NumPy 2.3.5, SciPy
+1.17.0 and Matplotlib 3.10.8. Both scripts read local data and write only
+to Results. The original Jupyter notebook used statsmodels and retrieved live
+releases, which can change. This independent check uses the fixed extracts
+and QR least squares. All estimates are calculated from source rates, never
+from rounded intermediate ratios.
+
+PROVENANCE
+
+Project revision 04bcff80f91f44ee1a32cb227b6779071fd0216e
+https://github.com/chaqBD/Digital_Readiness_and_AI_adoption/tree/04bcff80f91f44ee1a32cb227b6779071fd0216e
+
+The current notebook is AI_SME_Study_Skeleton_Analysis_RUN.ipynb.
+For the current analysis use data/skeleton_analysis, not the earlier
+analysis/run_analysis.py or RESULTS.md. The repository is unchanged.
+The 18 December extracts and exports came from the project Drive folder.
+The notebook, the three raw files and the three analysis exports were
+cross-checked against the public repository using text or CSV checksums.
+
+Local files correspond to these repository inputs
+  AI use extract.csv              raw_isoc_eb_ai.csv
+  Digital intensity extract.csv   raw_isoc_e_dii.csv
+  Paid cloud extract.csv          raw_isoc_cicce_use.csv
+  Notebook paired rates.csv       country_wave_panel.csv
+  Notebook country inputs.csv     regression_sample.csv
+  Notebook regression results.csv all_model_results.csv
+
+The three earlier extracts contain only matched cells, flags and key fields
+from the previous release held by the team. Earlier panel rates.csv retains
+the four variables required to check the prior 216 observations. The check
+compares all overlapping values and flags and asserts that all regression
+outputs match the original normal approximation to floating-point tolerance.
+The exact raw notebook is available at the revision above.
+
+SOURCE DATA
+
+Eurostat, EU survey on ICT usage and e-commerce in enterprises, 2021–2025.
+AI use               https://doi.org/10.2908/isoc_eb_ai
+Digital intensity    https://doi.org/10.2908/isoc_e_dii
+Paid cloud services  https://doi.org/10.2908/isoc_cicce_use
+Survey coverage      https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2
+Classification       https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261215-2
+
+Annual PC_ENT, NACE Rev. 2, C10-S951_X_K. The AI series uses E_AI_TANY,
+10-49 and 50-249 persons employed. The covariates use 10-49 only. The
+DII indicators are E_DI4_GELO (2022) and E_DI3_GELO (2021). Cloud use is
+E_CC (2021). France has a break flag in 2022 readiness. It is also one
+of the three countries excluded for AI series breaks. The newer release
+uses NACE Rev. 2.1. Do not append 2026 without aligning classifications.
+
+OUTPUT GUIDE
+
+Adoption by wave.csv gives the two series in Table 1. The country row's
+R averages the 27 ratios. The separate ratio_of_rates column is a diagnostic.
+Country comparisons.csv has one row per member state. S = small rate,
+M = medium rate, G = M minus S, R = S divided by M. The suffix is the year.
+D, V and C divide readiness in 2022, readiness in 2021 and paid cloud in
+2021 by 10 respectively. Multiply each by 10 to recover percentage levels.
+delta = 2025 less 2023, early = 2024 less 2023, full = 2025 less 2021.
+The prefix pre gives 2024 less 2021, before the 2025 questionnaire expansion.
+The main AI data include 216 national observations and eight EU aggregates.
+The paired file contains 108 country and wave observations.
+
+Changes by period.csv gives mutually exclusive directions of change in each
+measure, along with the counts meeting two conditions simultaneously.
+Direction is calculated in integer hundredths of a percentage point for
+gaps and by cross multiplication of the original rates for ratios. This
+avoids classifying a tie as growth. Romania's 2023 and 2024 gaps both
+equal 1.31 points. The extra comparison from 2021 to 2024 is exploratory.
+The pre-2025 period is also shorter, so the comparison does not identify
+a questionnaire effect. Estimates in the three manuscript tables are
+unchanged at the precision reported.
+
+Regression model estimates.csv supplies Tables 2 and 3. coef is the change
+associated with 10 points of readiness or its replacement. The hc3 column
+gives the leverage-adjusted standard error. lo_t, hi_t and p_t use a t
+approximation with n minus the number of coefficients as degrees of freedom.
+ci_lo, ci_hi and p reproduce the notebook's normal approximation. The same
+coefficient and HC3 standard error underlie both conventions.
+
+Main = readiness only. R1 holds the corresponding 2023 gap or ratio fixed.
+R2 adds 2021 paid cloud. R3 excludes France, the Netherlands and Sweden.
+R4 omits the country with the highest Cook's distance for each outcome
+(Sweden for G and Greece for R). R5 substitutes 2021 DII version 3.
+The additional models adjust for both initial rates, substitute paid
+cloud, shorten the period, or decompose the estimate by size class.
+Single country omissions.csv reports all 54 deletions, including both R4
+models. The figure files show the 27 points and two unadjusted fitted lines.
+The paired tests in the console describe unweighted national comparisons.
+They do not estimate uncertainty in the published EU aggregate.
+
+Only the 27-country models with the 2022 DII and no controls are primary.
+The other models ask different questions. Their p-values are exploratory.
+The evidence concerns country associations. It does not identify firm-level
+transitions, causal pathways or the effects of a specific public programme.

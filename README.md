@@ -77,6 +77,21 @@ specifications, and the theoretical interpretation are in the
   <img src="outputs/skeleton_figs/fig2_readiness_vs_change.png" width="95%" alt="Baseline readiness vs change in the gap, by country">
 </p>
 
+## Independent replication
+
+**Replication check by Andisile Best.** The regression results above were independently
+re-derived from a second, self-contained codebase (`replication/`) — no shared code with the
+analysis notebook, a different numerical method (manual QR-decomposition least squares with
+hand-computed HC3 standard errors instead of `statsmodels`), and no network access (fixed local
+Eurostat extracts only). It also re-verifies the raw data against an earlier release held by the
+team and reruns the full leave-one-country-out diagnostics.
+
+All 12 regression specifications matched the notebook's exported results to floating-point
+tolerance (`rtol=1e-9`), and the trend and convergence tables matched exactly. See
+[`replication/Read Me First.txt`](replication/Read%20Me%20First.txt) for the full methodology and
+output guide, and [`replication/Results/`](replication/Results/) for the re-derived tables and
+figure.
+
 ## Repository structure
 
 ```
@@ -99,6 +114,11 @@ specifications, and the theoretical interpretation are in the
 │   └── figures/, tables/                      # earlier analysis outputs
 ├── reports/
 │   └── AI_SME_Study_Skeleton_Analysis_Report.docx   # full written report
+├── replication/                               # ← independent replication (Andisile Best)
+│   ├── Read Me First.txt                      #   methodology and output guide
+│   ├── Check SME analysis.py                  #   independent re-estimation (QR least squares)
+│   ├── Plot country estimates.py              #   regenerates the readiness/disparity figure
+│   └── Results/                               #   re-derived tables, matched to notebook exports
 ├── RESULTS.md                                 # results summary (earlier analysis)
 └── AI-SME Study concise proposal.docx         # original study proposal
 ```
